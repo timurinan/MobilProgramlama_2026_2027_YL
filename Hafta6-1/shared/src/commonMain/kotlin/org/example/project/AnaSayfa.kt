@@ -8,12 +8,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -50,10 +52,8 @@ fun AnaSayfa(){
     val switchdurum=remember { mutableStateOf(false) }
     val checkboxdeger=remember { mutableStateOf(false) }
     val radiodeger=remember { mutableStateOf(0) }
-    val pbdurum=remember { mutableStateOf(false) }
     val sliderdeger=remember { mutableStateOf(30f) }
-    val ulkelistesi=listOf("Türkiye","İtalya","Japonya")
-    val aciliskontrol=remember { mutableStateOf(false) }
+
     val secilenindeks=remember { mutableStateOf(0) }
 
     Scaffold (topBar = { TopAppBar(title = { Text(text = "Ana Sayfa") }) }){paddingValues ->
@@ -65,9 +65,10 @@ fun AnaSayfa(){
                 label = {Text(text = "Veri Giriniz")},
                 visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword))
-            Button(onClick = {}){
+            Button(onClick = {}, modifier = Modifier.size(200.dp,50.dp), colors = ButtonDefaults.buttonColors(containerColor = Color.Green)){
                 Text(text = "Giriş Yap")
             }
+            Spacer(modifier = Modifier.size(0.dp,200.dp))
             Image(painter = painterResource(Res.drawable.book), contentDescription = "")
             Row (modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically){
                 Row (verticalAlignment = Alignment.CenterVertically){
@@ -90,42 +91,11 @@ fun AnaSayfa(){
                     Text(text = "Real Madrid")
                 }
             }
-            Row (modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceEvenly){
-                Button(onClick = {pbdurum.value=true}){
-                  Text(text = "Başlat")
-                }
-                if (pbdurum.value){
-                    CircularProgressIndicator(color = Color.Blue)
-                }
-                Button(onClick = {pbdurum.value=false}){
-                    Text(text = "Durdur")
-                }
-            }
+
             Text(text = "Sonuç: ${sliderdeger.value.toInt()} ")
             Slider(value = sliderdeger.value, onValueChange = {sliderdeger.value=it}, valueRange = 0f..100f, modifier = Modifier.padding(10.dp))
-            Box(){
-                Row (verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Center,
-                    modifier = Modifier.size(100.dp,50.dp).clickable{aciliskontrol.value}){
-                  Text(text = ulkelistesi[secilenindeks.value])
-                    Icon(painter = painterResource(Res.drawable.baseline_arrow_drop_down_24), contentDescription = "")
-                }
-                DropdownMenu(expanded = aciliskontrol.value, onDismissRequest = {aciliskontrol.value=false}){
-                    ulkelistesi.forEachIndexed { indeks, ulke ->
-                        DropdownMenuItem(text = {ulkelistesi[indeks]}, onClick = {secilenindeks.value=indeks
-                            aciliskontrol.value=false
-                        })
-                    }
-                }
-            }
-            Box(modifier = Modifier.size(100.dp,50.dp)
-                .background(Color.Red).pointerInput(Unit){
-                    detectTapGestures (
-                        onTap = {println("Box a tek tıklandı...")},
-                        onDoubleTap = {println("Box a çift tıklandı...")},
-                        onLongPress = {println("Box a uzun basıldı...")}
-                    )
-                })
+
+
         }
     }
 
