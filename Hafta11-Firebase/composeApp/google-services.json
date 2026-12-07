@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "675119758753",
+    "project_id": "kisiler-baa45",
+    "storage_bucket": "kisiler-baa45.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:675119758753:android:0f77825d64266f45551fe0",
+        "android_client_info": {
+          "package_name": "com.example.kisileruygulamasi"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAPnV-wTu1fm_tgE0QtE_syuJMripUYT4c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
